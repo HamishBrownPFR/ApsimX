@@ -8358,29 +8358,11 @@
                   "ReadOnly": false
                 },
                 {
-                  "$type": "Models.Functions.SubtractFunction, Models",
+                  "$type": "Models.Functions.VariableReference, Models",
+                  "VariableName": "[Stover].Wt",
                   "Name": "StoverWt",
                   "ResourceName": null,
-                  "Children": [
-                    {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[AboveGround].Wt",
-                      "Name": "AboveGroundWt",
-                      "ResourceName": null,
-                      "Children": [],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    },
-                    {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Fruit].Wt",
-                      "Name": "FruitWt",
-                      "ResourceName": null,
-                      "Children": [],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    }
-                  ],
+                  "Children": [],
                   "Enabled": true,
                   "ReadOnly": false
                 }
@@ -9652,6 +9634,22 @@
             "[Pod].Dead"
           ],
           "Name": "AboveGroundDead",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.PMF.CompositeStates, Models",
+          "Propertys": [
+            "[Pod].Live",
+            "[Pod].Dead",
+            "[Stem].Live",
+            "[Stem].Dead",
+            "[Leaf].Live",
+            "[Leaf].Dead"
+          ],
+          "Name": "Stover",
           "ResourceName": null,
           "Children": [],
           "Enabled": true,
