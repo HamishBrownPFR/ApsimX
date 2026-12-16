@@ -8350,19 +8350,37 @@
               "Children": [
                 {
                   "$type": "Models.Functions.VariableReference, Models",
-                  "VariableName": "[Lentil].SowingData.Population",
-                  "Name": "PlantNumber",
+                  "VariableName": "[Pod].NumberPerGofStover",
+                  "Name": "PerGofStover",
                   "ResourceName": null,
                   "Children": [],
                   "Enabled": true,
                   "ReadOnly": false
                 },
                 {
-                  "$type": "Models.Functions.VariableReference, Models",
-                  "VariableName": "[Pod].ViableNodesPerPlant",
-                  "Name": "ViableFloweringNodes",
+                  "$type": "Models.Functions.SubtractFunction, Models",
+                  "Name": "StoverWt",
                   "ResourceName": null,
-                  "Children": [],
+                  "Children": [
+                    {
+                      "$type": "Models.Functions.VariableReference, Models",
+                      "VariableName": "[AboveGround].Wt",
+                      "Name": "AboveGroundWt",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Functions.VariableReference, Models",
+                      "VariableName": "[Fruit].Wt",
+                      "Name": "FruitWt",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    }
+                  ],
                   "Enabled": true,
                   "ReadOnly": false
                 }
@@ -8374,6 +8392,16 @@
               "$type": "Models.Functions.VariableReference, Models",
               "VariableName": "[Leaf].senescenceRate",
               "Name": "SenescenceRate",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Functions.Constant, Models",
+              "FixedValue": 14.0,
+              "Units": "Grain/g",
+              "Name": "NumberPerGofStover",
               "ResourceName": null,
               "Children": [],
               "Enabled": true,
@@ -8498,8 +8526,8 @@
             },
             {
               "$type": "Models.Functions.Constant, Models",
-              "FixedValue": 1.05,
-              "Units": "g/m2",
+              "FixedValue": 1.1,
+              "Units": "grains/Pod",
               "Name": "GrainNumber",
               "ResourceName": null,
               "Children": [],
