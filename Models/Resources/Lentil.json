@@ -2012,7 +2012,7 @@
             },
             {
               "$type": "Models.Functions.Constant, Models",
-              "FixedValue": 0.1,
+              "FixedValue": 0.05,
               "Units": "g",
               "Name": "MaximumGrainSize",
               "ResourceName": null,
