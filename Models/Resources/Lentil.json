@@ -2649,42 +2649,11 @@
               "ResourceName": null,
               "Children": [
                 {
-                  "$type": "Models.Functions.PhaseLookupValue, Models",
-                  "Start": "FirstGrainsVisiable",
-                  "End": "LastGrainsFilled",
+                  "$type": "Models.Functions.VariableReference, Models",
+                  "VariableName": "[Grain].Cconc",
                   "Name": "TotalDMDemand",
                   "ResourceName": null,
-                  "Children": [
-                    {
-                      "$type": "Models.Functions.DemandFunctions.AllometricDemandFunction, Models",
-                      "Const": 0.55,
-                      "Power": 1.0,
-                      "Name": "AllometricDemand",
-                      "ResourceName": null,
-                      "Children": [
-                        {
-                          "$type": "Models.Functions.VariableReference, Models",
-                          "VariableName": "[Grain].Live.Wt",
-                          "Name": "YValue",
-                          "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.VariableReference, Models",
-                          "VariableName": "[Lentil].Total.Wt",
-                          "Name": "XValue",
-                          "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        }
-                      ],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    }
-                  ],
+                  "Children": [],
                   "Enabled": true,
                   "ReadOnly": false
                 },
@@ -2832,6 +2801,16 @@
                       "$type": "Models.Functions.VariableReference, Models",
                       "VariableName": "[Leaf].Photosynthesis",
                       "Name": "PotentialPhotosynthesis",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Functions.Constant, Models",
+                      "FixedValue": 0.0,
+                      "Units": null,
+                      "Name": "SwitchOffForNow",
                       "ResourceName": null,
                       "Children": [],
                       "Enabled": true,
