@@ -1749,7 +1749,7 @@
                     },
                     {
                       "$type": "Models.Functions.Constant, Models",
-                      "FixedValue": 1.0,
+                      "FixedValue": 100.0,
                       "Units": null,
                       "Name": "QStructuralPriority",
                       "ResourceName": null,
@@ -1759,7 +1759,7 @@
                     },
                     {
                       "$type": "Models.Functions.Constant, Models",
-                      "FixedValue": 1.0,
+                      "FixedValue": 100.0,
                       "Units": null,
                       "Name": "QMetabolicPriority",
                       "ResourceName": null,
@@ -1769,7 +1769,7 @@
                     },
                     {
                       "$type": "Models.Functions.Constant, Models",
-                      "FixedValue": 0.0,
+                      "FixedValue": 100.0,
                       "Units": null,
                       "Name": "QStoragePriority",
                       "ResourceName": null,
@@ -4001,6 +4001,33 @@
               "ReadOnly": false
             },
             {
+              "$type": "Models.Functions.DivideFunction, Models",
+              "Name": "DeltaNode",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Functions.VariableReference, Models",
+                  "VariableName": "[Phenology].ThermalTime",
+                  "Name": "ThermalTime",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Functions.VariableReference, Models",
+                  "VariableName": "[Leaf].Phyllochron",
+                  "Name": "Phyllochron",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
               "$type": "Models.Functions.AccumulateFunctionGeneral, Models",
               "AccumulateToday": false,
               "AccumulateEventName": null,
@@ -4555,29 +4582,11 @@
                       "ResourceName": null,
                       "Children": [
                         {
-                          "$type": "Models.Functions.DivideFunction, Models",
-                          "Name": "Unstressed",
+                          "$type": "Models.Functions.VariableReference, Models",
+                          "VariableName": "[Leaf].DeltaNode",
+                          "Name": "DeltaNode",
                           "ResourceName": null,
-                          "Children": [
-                            {
-                              "$type": "Models.Functions.VariableReference, Models",
-                              "VariableName": "[Phenology].ThermalTime",
-                              "Name": "ThermalTime",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            },
-                            {
-                              "$type": "Models.Functions.VariableReference, Models",
-                              "VariableName": "[Leaf].Phyllochron",
-                              "Name": "Phyllochron",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            }
-                          ],
+                          "Children": [],
                           "Enabled": true,
                           "ReadOnly": false
                         },
@@ -4971,7 +4980,7 @@
             },
             {
               "$type": "Models.Functions.PhaseLookup, Models",
-              "Name": "senescenceRate",
+              "Name": "senescenceRate1",
               "ResourceName": null,
               "Children": [
                 {
@@ -5153,9 +5162,9 @@
                     9.0
                   ],
                   "Y": [
-                    0.055,
-                    0.03,
-                    0.02,
+                    0.05,
+                    0.025,
+                    0.01,
                     0.01
                   ],
                   "Name": "XYPairs",
@@ -5448,29 +5457,11 @@
                   "ReadOnly": false
                 },
                 {
-                  "$type": "Models.Functions.DivideFunction, Models",
-                  "Name": "LAR",
+                  "$type": "Models.Functions.VariableReference, Models",
+                  "VariableName": "[Leaf].DeltaNode",
+                  "Name": "DeltaNode",
                   "ResourceName": null,
-                  "Children": [
-                    {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Phenology].ThermalTime",
-                      "Name": "TT",
-                      "ResourceName": null,
-                      "Children": [],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    },
-                    {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Leaf].Phyllochron",
-                      "Name": "Phyllochron",
-                      "ResourceName": null,
-                      "Children": [],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    }
-                  ],
+                  "Children": [],
                   "Enabled": true,
                   "ReadOnly": false
                 },
@@ -5567,6 +5558,16 @@
                   "ReadOnly": false
                 }
               ],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Functions.Constant, Models",
+              "FixedValue": 0.0,
+              "Units": null,
+              "Name": "SenescenceRate",
+              "ResourceName": null,
+              "Children": [],
               "Enabled": true,
               "ReadOnly": false
             }
@@ -9360,14 +9361,14 @@
                                           "$type": "Models.Functions.XYPairs, Models",
                                           "X": [
                                             3.0,
-                                            5.0,
-                                            9.0,
+                                            7.5,
+                                            10.0,
                                             "NaN"
                                           ],
                                           "Y": [
-                                            0.0,
-                                            0.6,
-                                            0.65,
+                                            0.35,
+                                            0.63,
+                                            0.63,
                                             "NaN"
                                           ],
                                           "Name": "XYPairs",
